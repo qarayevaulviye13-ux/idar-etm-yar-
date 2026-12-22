@@ -178,232 +178,278 @@ border:2px solid #647de0;border-radius:12px;
 </section>
 
 </div>
-
 <script>
+const questions = [
+{q:"1. Liderlik və rəhbərlik arasındakı əsas fərq hansıdır?",a:["Liderlik yalnız rəsmi vəzifəyə əsaslanır","Rəhbərlik rəsmi səlahiyyətə, liderlik isə təsirə əsaslana bilər","Onlar eyni anlayışlardır","Lider yalnız maliyyə qərarları verir"],c:1,e:"Rəhbərlik rəsmi səlahiyyətlə, liderlik isə insanlara təsir və onları məqsədə yönəltməklə bağlıdır."},
+{q:"2. Demokratik liderliyin əsas xüsusiyyəti hansıdır?",a:["Bütün qərarları rəhbər verir","İşçilər qərarvermədə iştirak edir","İşçilərə istiqamət verilmir","Yalnız cəza tətbiq olunur"],c:1,e:"Demokratik lider əməkdaşların fikirlərini dinləyir və onların qərarlarda iştirakını təmin edir."},
+{q:"3. Maslounun tələbatlar iyerarxiyasında ən yüksək səviyyə hansıdır?",a:["Fizioloji tələbatlar","Təhlükəsizlik","Sosial tələbatlar","Özünüreallaşdırma"],c:3,e:"Özünüreallaşdırma insanın potensialını tam inkişaf etdirməsidir."},
+{q:"4. Herzberqin nəzəriyyəsində motivator amil hansıdır?",a:["İş şəraiti","Əməkhaqqı","Nailiyyət və tanınma","İş təhlükəsizliyi"],c:2,e:"Nailiyyət, məsuliyyət, tanınma və inkişaf motivator amillərdir."},
+{q:"5. Rəhbərin bütün işləri özü görməsi hansı problemdir?",a:["Effektiv delegasiya","Həddindən artıq mərkəzləşdirmə","Demokratik idarəetmə","Komanda motivasiyası"],c:1,e:"Bu hal rəhbərin iş yükünü artırır və əməkdaşların təşəbbüsünü azaldır."},
+{q:"6. Time Management nədir?",a:["İşçilərin sayını idarə etmək","Vaxtı səmərəli planlaşdırmaq","İş saatlarını artırmaq","İstirahəti ləğv etmək"],c:1,e:"Vaxtın idarə olunması tapşırıqları planlaşdırmaq və prioritetləri müəyyən etməkdir."},
+{q:"7. Eyzenhauer matrisində vacib, lakin təcili olmayan işlər necə idarə edilir?",a:["Dərhal başqasına ötürülür","Ləğv edilir","Planlaşdırılır","Heç vaxt görülmür"],c:2,e:"Bu tapşırıqlar əvvəlcədən planlaşdırılmalıdır."},
+{q:"8. Transformasional liderliyin məqsədi nədir?",a:["Yalnız cəza tətbiq etmək","İşçiləri ruhlandırmaq və inkişaf etdirmək","Təşəbbüsləri məhdudlaşdırmaq","Yalnız yoxlama aparmaq"],c:1,e:"Transformasional lider insanları dəyişiklik və inkişaf üçün ruhlandırır."},
+{q:"9. Delegasiya nə deməkdir?",a:["Məsuliyyətdən imtina etmək","Tapşırıq və səlahiyyətləri ötürmək","İşçiləri işdən çıxarmaq","Rəhbərin vəzifədən getməsi"],c:1,e:"Delegasiya müəyyən tapşırıqların və səlahiyyətlərin əməkdaşlara həvalə edilməsidir."},
+{q:"10. Komandada motivasiyanı artırmaq üçün nə etmək lazımdır?",a:["İşçiləri dinləməmək","Yalnız cəza vermək","Ədalətli qiymətləndirmə və inkişaf imkanı yaratmaq","Bütün təşəbbüsləri dayandırmaq"],c:2,e:"Ədalət, tanınma və inkişaf imkanları motivasiyanı artırır."},
+{q:"11. SMART modelində M hərfi nəyi bildirir?",a:["Motivasiya","Ölçüləbilənlik","İdarəetmə","Məqsəd"],c:1,e:"M — Measurable, yəni ölçüləbilən məqsəd deməkdir."},
+{q:"12. Münaqişə zamanı rəhbər ilk növbədə nə etməlidir?",a:["Bir tərəfi cəzalandırmalıdır","Problemi görməzdən gəlməlidir","Tərəfləri dinləməlidir","Komandanı dağıtmalıdır"],c:2,e:"İlk addım tərəfləri dinləmək və problemin səbəbini müəyyən etməkdir."},
+{q:"13. Situativ liderlik nəyi nəzərdə tutur?",a:["Həmişə eyni üslubdan istifadəni","Üslubu vəziyyətə uyğunlaşdırmağı","Yalnız avtoritar davranmağı","Təsadüfi qərarlar verməyi"],c:1,e:"Liderlik üslubu işçinin bacarığına və vəziyyətə uyğun seçilməlidir."},
+{q:"14. Pareto prinsipinin 80/20 qaydası nəyi bildirir?",a:["Bütün işlər eyni nəticə verir","Nəticələrin böyük hissəsi səbəblərin kiçik hissəsindən yaranır","Vaxtın 80%-i istirahətə ayrılır","Hər işə eyni vaxt verilir"],c:1,e:"Pareto prinsipinə görə nəticələrin böyük hissəsi səbəblərin nisbətən kiçik hissəsi ilə bağlıdır."},
+{q:"15. Effektiv rəhbərin əsas keyfiyyəti hansıdır?",a:["Tənqidi qəbul etməmək","Qərarları gizlətmək","Empatiya və ünsiyyət bacarığı","İşçilərin inkişafına mane olmaq"],c:2,e:"Effektiv rəhbər dinləməyi, ünsiyyət qurmağı və məsuliyyət daşımağı bacarmalıdır."},
 
-const questions=[
-
-{q:"1. Liderlik və rəhbərlik arasındakı əsas fərq hansıdır?",
-a:["Liderlik yalnız rəsmi vəzifəyə əsaslanır","Rəhbərlik rəsmi səlahiyyətə, liderlik isə təsir və nüfuza əsaslana bilər","Onlar tamamilə eyni anlayışlardır","Lider yalnız maliyyə qərarları verir"],
-c:1,e:"Rəhbərlik rəsmi vəzifə və səlahiyyətlə bağlıdır. Liderlik isə insanlara təsir göstərmək, onları ümumi məqsədə yönəltmək bacarığıdır."},
-
-{q:"2. Demokratik liderlik üslubunun əsas xüsusiyyəti hansıdır?",
-a:["Bütün qərarları rəhbərin təkbaşına verməsi","İşçilərin qərarvermədə iştirak etməsi","İşçilərə heç bir istiqamət verilməməsi","Yalnız cəza üsulundan istifadə edilməsi"],
-c:1,e:"Demokratik lider əməkdaşların fikirlərini dinləyir, onların qərarvermədə iştirakını təmin edir."},
-
-{q:"3. Maslounun tələbatlar iyerarxiyasına görə ən yüksək səviyyə hansıdır?",
-a:["Fizioloji tələbatlar","Təhlükəsizlik tələbatları","Sosial tələbatlar","Özünüreallaşdırma"],
-c:3,e:"Özünüreallaşdırma insanın potensialını inkişaf etdirməsi və bacarıqlarını tam istifadə etməsidir."},
-
-{q:"4. Herzberqin iki amilli nəzəriyyəsində motivator amilə hansı aiddir?",
-a:["İş şəraiti","Əməkhaqqı","Nailiyyət və tanınma","İş təhlükəsizliyi"],
-c:2,e:"Herzberqə görə nailiyyət, məsuliyyət, tanınma və inkişaf motivator amillərdir."},
-
-{q:"5. Rəhbər bütün tapşırıqları özü yerinə yetirir və işçilərə səlahiyyət vermir. Bu, hansı problemdir?",
-a:["Effektiv delegasiya","Həddindən artıq mərkəzləşdirmə","Demokratik idarəetmə","Komanda motivasiyası"],
-c:1,e:"Həddindən artıq mərkəzləşdirmə işçilərin təşəbbüsünü azaldır və rəhbərin iş yükünü artırır."},
-
-{q:"6. Time Management anlayışı nəyi ifadə edir?",
-a:["İşçilərin sayının idarə olunmasını","Vaxtın məqsədyönlü və səmərəli planlaşdırılmasını","Yalnız iş saatlarının artırılmasını","İstirahətin tamamilə aradan qaldırılmasını"],
-c:1,e:"Time Management vaxtı düzgün planlaşdırmaq, prioritetləri müəyyən etmək və vaxt itkisinin qarşısını almaqdır."},
-
-{q:"7. Eyzenhauer matrisində vacib və təcili olmayan tapşırıqlar necə idarə edilməlidir?",
-a:["Dərhal başqasına ötürülməlidir","Tamamilə ləğv edilməlidir","Planlaşdırılmalı və müəyyən vaxt ayrılmalıdır","Heç vaxt yerinə yetirilməməlidir"],
-c:2,e:"Eyzenhauer matrisində vacib, lakin təcili olmayan işlər planlaşdırılır. Bu, strateji fəaliyyətlərə vaxt ayırmağa kömək edir."},
-
-{q:"8. Transformasional liderliyin əsas məqsədi nədir?",
-a:["İşçiləri yalnız cəza ilə idarə etmək","İşçiləri ruhlandırmaq, dəyişiklik və inkişaf üçün motivasiya etmək","Bütün təşəbbüsləri məhdudlaşdırmaq","Yalnız gündəlik tapşırıqları yoxlamaq"],
-c:1,e:"Transformasional lider əməkdaşları ruhlandırır, onların potensialını inkişaf etdirir və ümumi məqsəd ətrafında birləşdirir."},
-
-{q:"9. Delegasiya nə deməkdir?",
-a:["Bütün məsuliyyətdən imtina etmək","Tapşırıq və müəyyən səlahiyyətləri başqasına ötürmək","İşçilərin fəaliyyətini dayandırmaq","Rəhbərin vəzifədən getməsi"],
-c:1,e:"Delegasiya rəhbərin müəyyən tapşırıq və səlahiyyətləri əməkdaşlara həvalə etməsidir. Ümumi rəhbərlik məsuliyyəti isə qalır."},
-
-{q:"10. Komandada motivasiyanın aşağı düşməsinin qarşısını almaq üçün rəhbər nə etməlidir?",
-a:["İşçilərin fikirlərini nəzərə almamalıdır","Yalnız cəza tətbiq etməlidir","Ədalətli qiymətləndirmə, geribildirim və inkişaf imkanları yaratmalıdır","Bütün işçilərə eyni tapşırığı verməlidir"],
-c:2,e:"Ədalət, tanınma, inkişaf imkanları və müsbət geribildirim işçilərin motivasiyasını gücləndirir."},
-
-{q:"11. SMART məqsədlər sistemində 'M' hərfi nəyi ifadə edir?",
-a:["Motivasiya","Ölçüləbilənlik (Measurable)","İdarəetmə","Məqsəd"],
-c:1,e:"SMART modelində M — Measurable, yəni məqsədin ölçüləbilən olmasıdır."},
-
-{q:"12. Rəhbər işçilər arasında yaranmış münaqişəni həll etmək üçün ilk növbədə nə etməlidir?",
-a:["Tərəflərdən birini dərhal cəzalandırmalıdır","Münaqişəni görməzdən gəlməlidir","Tərəfləri dinləyərək problemin səbəbini müəyyən etməlidir","Komandanı tamamilə dağıtmalıdır"],
-c:2,e:"Münaqişənin həlli üçün ilk addım tərəflərin mövqelərini dinləmək və problemin əsas səbəbini müəyyən etməkdir."},
-
-{q:"13. Situativ liderlik nəzəriyyəsinə əsasən rəhbər necə davranmalıdır?",
-a:["Həmişə eyni üslubdan istifadə etməlidir","Üslubunu işçinin bacarığına və vəziyyətə uyğunlaşdırmalıdır","Yalnız avtoritar olmalıdır","Qərarları tamamilə təsadüfi verməlidir"],
-c:1,e:"Situativ liderlikdə rəhbər əməkdaşların hazırlıq səviyyəsinə və tapşırığın xüsusiyyətinə uyğun liderlik üslubu seçir."},
-
-{q:"14. Pareto prinsipinə görə 80/20 qaydası nəyi bildirir?",
-a:["Bütün işlər eyni nəticə verir","Nəticələrin böyük hissəsi fəaliyyətlərin nisbətən kiçik hissəsindən yaranır","İş vaxtının 80%-i istirahətə ayrılmalıdır","Hər tapşırığa eyni vaxt sərf edilməlidir"],
-c:1,e:"Pareto prinsipinə görə nəticələrin təxminən 80%-i səbəblərin 20%-i ilə əlaqəli ola bilər. Bu, prioritetləri seçməyə kömək edir."},
-
-{q:"15. Effektiv rəhbərin əsas keyfiyyətlərindən biri hansıdır?",
-a:["Tənqidi qəbul etməmək","Bütün qərarları gizli saxlamaq","Empatiya, məsuliyyət, ünsiyyət və qərarvermə bacarığı","İşçilərin inkişafına mane olmaq"],
-c:2,e:"Effektiv rəhbər ünsiyyət qurmağı, dinləməyi, məsuliyyət daşımağı və komandanı ümumi məqsədə yönəltməyi bacarmalıdır."}
-
+{q:"16. Avtoritar liderlik üslubunun əsas xüsusiyyəti nədir?",a:["Qərarların kollektiv verilməsi","Qərarların əsasən rəhbər tərəfindən verilməsi","İşçilərin tam sərbəstliyi","Rəhbərin qərarlardan yayınması"],c:1,e:"Avtoritar lider qərarları əsasən özü qəbul edir və nəzarəti əlində saxlayır."},
+{q:"17. Laissez-faire liderlik üslubu nə ilə xarakterizə olunur?",a:["Sərt nəzarətlə","İşçilərə geniş sərbəstlik verilməsi ilə","Daimi cəza ilə","Bütün qərarların rəhbər tərəfindən verilməsi ilə"],c:1,e:"Bu üslubda əməkdaşlara öz işlərini müstəqil təşkil etmək üçün geniş sərbəstlik verilir."},
+{q:"18. Komanda işi nədir?",a:["Hər kəsin ayrı məqsəd güdməsi","Ortaq məqsəd üçün əməkdaşlıq","Yalnız rəhbərin işləməsi","Rəqabətin tamamilə qadağan edilməsi"],c:1,e:"Komanda işi insanların ortaq məqsəd üçün birgə fəaliyyət göstərməsidir."},
+{q:"19. Effektiv ünsiyyətin əsas şərti hansıdır?",a:["Yalnız danışmaq","Diqqətlə dinləmək və aydın fikir bildirmək","Həmişə yüksək səslə danışmaq","Qarşı tərəfin fikrini kəsmək"],c:1,e:"Effektiv ünsiyyət həm aydın danışmağı, həm də qarşı tərəfi dinləməyi tələb edir."},
+{q:"20. Geribildirim nə üçün vacibdir?",a:["İşçiləri qorxutmaq üçün","İşin nəticəsini qiymətləndirmək və inkişaf etdirmək üçün","İşçiləri bir-biri ilə müqayisə etmək üçün","Tapşırıqları ləğv etmək üçün"],c:1,e:"Geribildirim insanın güclü və inkişaf etdirilməli tərəflərini görməsinə kömək edir."},
+{q:"21. Rəhbərin strateji planlaşdırma vəzifəsi nədir?",a:["Yalnız gündəlik işləri yoxlamaq","Uzunmüddətli məqsədləri və istiqamətləri müəyyən etmək","İşçilərin şəxsi həyatını idarə etmək","Bütün qərarları təxirə salmaq"],c:1,e:"Strateji planlaşdırma təşkilatın uzunmüddətli hədəflərini müəyyən edir."},
+{q:"22. Təşkilati mədəniyyət nədir?",a:["Yalnız işçilərin geyim qaydası","Təşkilatda qəbul edilən dəyərlər, normalar və davranışlar","İşçilərin sayı","Binanın quruluşu"],c:1,e:"Təşkilati mədəniyyət kollektivdə qəbul edilən ümumi dəyərləri və davranış qaydalarını əhatə edir."},
+{q:"23. Rəhbər işçilərə etimad göstərdikdə hansı nəticə yarana bilər?",a:["Məsuliyyət hissi və təşəbbüs arta bilər","İşçilər mütləq fəaliyyətsiz olar","Ünsiyyət tamamilə dayanır","Məqsədlər əhəmiyyətini itirir"],c:0,e:"Etimad əməkdaşların məsuliyyətini, təşəbbüsünü və işə bağlılığını gücləndirə bilər."},
+{q:"24. Prioritet nə deməkdir?",a:["Ən az əhəmiyyətli iş","Əvvəl yerinə yetirilməli olan vacib iş","Təsadüfi tapşırıq","İşdən imtina"],c:1,e:"Prioritet işlərin əhəmiyyət və təcililik dərəcəsinə görə sıralanmasıdır."},
+{q:"25. Vaxtın idarə edilməsində procrastination nədir?",a:["İşi vaxtında bitirmək","Tapşırıqları səbəbsiz yerə təxirə salmaq","İşləri planlaşdırmaq","Məqsəd müəyyən etmək"],c:1,e:"Procrastination tapşırıqları davamlı şəkildə sonraya saxlamaqdır."},
+{q:"26. İş bölgüsünün əsas məqsədi nədir?",a:["İş yükünü bir nəfərə vermək","Tapşırıqları bacarıq və imkanlara uyğun bölüşdürmək","İşçilər arasında rəqabəti artırmaq","Məsuliyyəti aradan qaldırmaq"],c:1,e:"Düzgün iş bölgüsü səmərəliliyi artırır və iş yükünü tarazlaşdırır."},
+{q:"27. Rəhbər qərar qəbul edərkən ilk növbədə nəyə əsaslanmalıdır?",a:["Şəxsi simpatiyaya","Məlumatlara və vəziyyətin təhlilinə","Şayiələrə","Təsadüfə"],c:1,e:"Qərarlar etibarlı məlumat və obyektiv təhlil əsasında verilməlidir."},
+{q:"28. Risklərin idarə edilməsi nədir?",a:["Bütün riskləri görməzdən gəlmək","Mümkün təhlükələri müəyyən edib azaltmaq","Heç bir qərar qəbul etməmək","Yalnız uğurları qeyd etmək"],c:1,e:"Risklərin idarə edilməsi mümkün problemləri əvvəlcədən müəyyənləşdirmək və onların təsirini azaltmaqdır."},
+{q:"29. İşçilərin peşəkar inkişafı üçün ən uyğun addım hansıdır?",a:["Təlim və öyrənmə imkanları yaratmaq","Yeni bilikləri qadağan etmək","İşçiləri daim eyni vəzifədə saxlamaq","Geribildirimi dayandırmaq"],c:0,e:"Təlim və inkişaf imkanları əməkdaşların bilik və bacarıqlarını artırır."},
+{q:"30. Emosional intellekt nədir?",a:["Yalnız yüksək IQ səviyyəsi","Öz və başqalarının emosiyalarını anlamaq və idarə etmək bacarığı","Riyazi hesablama bacarığı","Emosiyaları tamamilə gizlətmək"],c:1,e:"Emosional intellekt emosiyaları tanımaq, anlamaq və düzgün idarə etməkdir."},
+{q:"31. Empatiya nə deməkdir?",a:["Başqasının hisslərini anlamağa çalışmaq","Həmişə özünü haqlı saymaq","Tənqid etmək","Başqalarının fikirlərinə məhəl qoymamaq"],c:0,e:"Empatiya özünü qarşı tərəfin yerinə qoyaraq onun hisslərini anlamaqdır."},
+{q:"32. Komandada etimadın azalmasına nə səbəb ola bilər?",a:["Açıq ünsiyyət","Ədalətli münasibət","Verilən sözlərin tutulmaması","Qarşılıqlı dəstək"],c:2,e:"Vəd və öhdəliklərin yerinə yetirilməməsi etimadı zəiflədir."},
+{q:"33. Rəhbərin əsas funksiyalarından biri hansıdır?",a:["Planlaşdırma","İşçilərin şəxsi seçimlərini məhdudlaşdırmaq","Məlumatı gizlətmək","Münaqişə yaratmaq"],c:0,e:"Planlaşdırma idarəetmənin əsas funksiyalarından biridir."},
+{q:"34. Nəzarətin idarəetmədə məqsədi nədir?",a:["İşçiləri qorxutmaq","Nəticələrin müəyyən edilmiş məqsədlərə uyğunluğunu yoxlamaq","İşçilərin fikirlərini susdurmaq","İş prosesini ləngitmək"],c:1,e:"Nəzarət görülən işlərin plan və standartlara uyğunluğunu qiymətləndirir."},
+{q:"35. Motivasiya nədir?",a:["İnsanı fəaliyyətə sövq edən daxili və xarici amillər","Yalnız əməkhaqqı","İşdən yayınma","Cəza üsulu"],c:0,e:"Motivasiya insanı müəyyən məqsədə doğru hərəkət etməyə təşviq edən amillərdir."},
+{q:"36. Daxili motivasiyaya hansı nümunə aiddir?",a:["Yalnız pul mükafatı","İnsanın işi maraqlı hesab etdiyi üçün görməsi","Cəzadan qorxmaq","Vəzifə yüksəlişi gözləmək"],c:1,e:"Daxili motivasiya insanın şəxsi marağı və məmnuniyyəti ilə bağlıdır."},
+{q:"37. Xarici motivasiyaya hansı nümunə aiddir?",a:["Maraq və həvəs","Şəxsi məmnunluq","Mükafat və əməkhaqqı","Özünü inkişaf etdirmək arzusu"],c:2,e:"Xarici motivasiya mükafat, əməkhaqqı və digər xarici stimullarla bağlıdır."},
+{q:"38. Komandada sağlam rəqabət hansı nəticəni verə bilər?",a:["İnkişaf və məhsuldarlığın artması","Etimadın mütləq yox olması","Əməkdaşlığın qadağan edilməsi","Məqsədlərin itirilməsi"],c:0,e:"Düzgün qurulmuş rəqabət insanları daha yaxşı nəticələr əldə etməyə həvəsləndirə bilər."},
+{q:"39. Burnout nədir?",a:["Peşəkar inkişaf","Uzunmüddətli stress nəticəsində emosional və fiziki tükənmə","Qısa müddətli sevinc","İşə yeni başlamaq"],c:1,e:"Burnout uzunmüddətli iş stressi ilə əlaqəli tükənmə vəziyyətidir."},
+{q:"40. Rəhbər işçini tənqid edərkən necə davranmalıdır?",a:["Şəxsiyyətini təhqir etməlidir","Konkret davranış və nəticələrə əsaslanmalıdır","Hamının qarşısında alçaltmalıdır","Heç bir izah verməməlidir"],c:1,e:"Tənqid şəxsi deyil, konstruktiv və konkret olmalıdır."},
+{q:"41. Konstruktiv tənqid nədir?",a:["İnsanı alçaltmaq","Problemi göstərməklə yanaşı inkişaf yolu təklif etmək","Yalnız səhvləri sadalamaq","Şəxsi hücum etmək"],c:1,e:"Konstruktiv tənqid səhvi göstərir və onu düzəltmək üçün faydalı istiqamət verir."},
+{q:"42. Effektiv iclasın əsas xüsusiyyəti hansıdır?",a:["Məqsəd və gündəliyin əvvəlcədən müəyyən edilməsi","Mövzudan kənar uzun söhbətlər","Heç bir nəticə çıxarmamaq","Hər kəsin eyni anda danışması"],c:0,e:"İclasın məqsədi və gündəliyi əvvəlcədən müəyyən olunarsa vaxt daha səmərəli istifadə edilir."},
+{q:"43. İş bölgüsündə hansı prinsip vacibdir?",a:["Tapşırıqları təsadüfi vermək","İşçinin bacarıq və təcrübəsini nəzərə almaq","Hamıya eyni işi vermək","Yalnız rəhbərin istəyinə əsaslanmaq"],c:1,e:"Tapşırıqlar əməkdaşların bilik, təcrübə və imkanlarına uyğun bölüşdürülməlidir."},
+{q:"44. Komandada inklüzivlik nə deməkdir?",a:["Bəzi insanları kənarda saxlamaq","Hər kəsə bərabər iştirak və imkan yaratmaq","Fərqlilikləri görməzdən gəlmək","Yalnız bir fikri qəbul etmək"],c:1,e:"İnklüziv komanda hər bir üzvün iştirakını və töhfəsini dəyərləndirir."},
+{q:"45. Rəhbər dəyişikliklərə qarşı müqavimətlə necə işləməlidir?",a:["İşçiləri məlumatlandırmalı və prosesə cəlb etməlidir","Bütün sualları qadağan etməlidir","Dəyişiklikləri gizlətməlidir","İşçiləri dinləməməlidir"],c:0,e:"Açıq ünsiyyət, izah və iştirak dəyişikliklərə müqaviməti azalda bilər."},
+{q:"46. Missiya nəyi ifadə edir?",a:["Təşkilatın mövcud olma səbəbini","Yalnız illik gəliri","İşçilərin iş saatını","Gündəlik tapşırıqların siyahısını"],c:0,e:"Missiya təşkilatın nə üçün fəaliyyət göstərdiyini və əsas məqsədini ifadə edir."},
+{q:"47. Vizyon nədir?",a:["Keçmiş fəaliyyət hesabatı","Təşkilatın gələcəkdə olmaq istədiyi vəziyyət","İşçilərin məzuniyyət planı","Maliyyə cədvəli"],c:1,e:"Vizyon təşkilatın gələcək istiqamətini və arzuladığı vəziyyəti təsvir edir."},
+{q:"48. KPI nə üçün istifadə olunur?",a:["İşçilərin şəxsi həyatını izləmək üçün","Fəaliyyət və nəticələri ölçmək üçün","İşçilərin sayını artırmaq üçün","İclasları ləğv etmək üçün"],c:1,e:"KPI əsas fəaliyyət göstəricisidir və nəticələrin ölçülməsinə kömək edir."},
+{q:"49. Komandada rolların müəyyən edilməsi nə üçün vacibdir?",a:["Məsuliyyət və vəzifələri aydınlaşdırmaq üçün","İşçiləri bir-birindən uzaqlaşdırmaq üçün","Ünsiyyəti dayandırmaq üçün","İşləri təkrarlamaq üçün"],c:0,e:"Aydın rollar məsuliyyət bölgüsünü və əməkdaşlığı yaxşılaşdırır."},
+{q:"50. Rəhbər işçilərin təşəbbüsünü necə dəstəkləyə bilər?",a:["Yeni fikirləri rədd etməklə","Fikir bildirmək və sınaqdan keçirmək imkanı yaratmaqla","Bütün qərarları qadağan etməklə","Səhvlərə görə daim cəza verməklə"],c:1,e:"İşçilərə fikir irəli sürmək və təşəbbüs göstərmək imkanı verilməlidir."},
+{q:"51. Qərarvermədə alternativlərin müqayisəsi nə üçün aparılır?",a:["Ən uyğun variantı seçmək üçün","Qərarı qeyri-mümkün etmək üçün","Vaxtı məqsədsiz keçirmək üçün","Məsuliyyətdən yayınmaq üçün"],c:0,e:"Alternativlərin müqayisəsi mümkün variantların üstün və zəif tərəflərini müəyyən etməyə kömək edir."},
+{q:"52. Böhran idarəetməsi nədir?",a:["Problemləri gizlətmək","Böhran vəziyyətinə hazırlaşmaq və onun təsirini azaltmaq","Bütün fəaliyyəti dayandırmaq","Yalnız günahkar axtarmaq"],c:1,e:"Böhran idarəetməsi fövqəladə vəziyyətlərə hazırlıq və düzgün reaksiya prosesidir."},
+{q:"53. Rəhbərin şəffaflığı nə deməkdir?",a:["Məlumatı səbəbsiz gizlətmək","Qərar və proseslər barədə aydın və dürüst məlumat vermək","Yalnız öz fikrini bildirmək","İşçiləri məlumatdan kənar saxlamaq"],c:1,e:"Şəffaflıq etimadı gücləndirir və anlaşılmazlıqları azaldır."},
+{q:"54. Mikro-menecment nədir?",a:["İşçilərə tam sərbəstlik vermək","Rəhbərin xırda detallara qədər həddindən artıq nəzarət etməsi","Strateji planlaşdırma","Komanda quruculuğu"],c:1,e:"Mikro-menecment əməkdaşların hər addımına həddindən artıq müdaxilə etməkdir."},
+{q:"55. İş və şəxsi həyat balansı nəyi nəzərdə tutur?",a:["Yalnız işləməyi","İş və şəxsi həyata uyğun vaxt və diqqət ayırmağı","İstirahətdən tam imtina etməyi","İşdən daim yayınmağı"],c:1,e:"Balans insanın iş öhdəlikləri ilə şəxsi ehtiyacları arasında tarazlıq yaratmasıdır."},
+{q:"56. Komanda quruculuğunun (Team Building) əsas məqsədi nədir?",a:["Əməkdaşlığı və qarşılıqlı etimadı gücləndirmək","İşçilər arasında münaqişə yaratmaq","Rəhbərin nüfuzunu azaltmaq","Fərdi fəaliyyəti qadağan etmək"],c:0,e:"Team Building komanda üzvləri arasında birlik, etimad və əməkdaşlığı inkişaf etdirir."},
+{q:"57. Effektiv rəhbər səhv etdikdə necə davranmalıdır?",a:["Səhvini başqalarının üzərinə atmalıdır","Səhvini qəbul edib düzəltmək üçün addım atmalıdır","Məlumatı gizlətməlidir","Heç bir tədbir görməməlidir"],c:1,e:"Məsuliyyətli rəhbər səhvini qəbul edir və ondan nəticə çıxarır."},
+{q:"58. Vaxtın planlaşdırılmasında gündəlik görüləcək işlər siyahısı nə üçün faydalıdır?",a:["Tapşırıqları unutmaq üçün","Günün işlərini sistemləşdirmək və izləmək üçün","İş yükünü artırmaq üçün","Prioritetləri gizlətmək üçün"],c:1,e:"Gündəlik siyahı tapşırıqları izləməyə və vaxtı düzgün bölüşdürməyə kömək edir."},
+{q:"59. Sosial xidmət müəssisəsində yaxşı rəhbər hansı yanaşmanı seçməlidir?",a:["Yalnız inzibati göstərişlər verməlidir","Həm işçilərin, həm də xidmət alanların ehtiyaclarını nəzərə almalıdır","Xidmət alanların fikirlərini nəzərə almamalıdır","Komanda işindən imtina etməlidir"],c:1,e:"Sosial xidmət müəssisəsində rəhbər həm komandanın, həm də xidmət alan insanların rifahını nəzərə almalıdır."},
+{q:"60. Liderin ən vacib vəzifələrindən biri hansıdır?",a:["Komandanı ortaq məqsəd ətrafında birləşdirmək","İşçilər arasında ayrı-seçkilik yaratmaq","Məlumatı gizlətmək","Bütün məsuliyyəti başqalarına ötürmək"],c:0,e:"Lider komandanı ortaq məqsədə yönəldir, ruhlandırır və əməkdaşlığı gücləndirir."}
 ];
 
-let names=["Komanda 1","Komanda 2"];
-let scores=[0,0],current=0,time=20,clock=null;
-let active=false,locked=false,answered=false,first=null;
+let selectedQuestions = [];
+let names = ["Komanda 1","Komanda 2"];
+let scores = [0,0], current = 0, time = 20, clock = null;
+let active = false, locked = false, answered = false;
 
 function showScreen(id){
-document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+// 60 sualdan təsadüfi 15 sual seçir
+function shuffleQuestions(){
+ let shuffled = [...questions];
+ for(let i=shuffled.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+ }
+ return shuffled.slice(0,15);
 }
 
 function startGame(){
-names=[
-document.getElementById("team1").value.trim()||"Komanda 1",
-document.getElementById("team2").value.trim()||"Komanda 2"
-];
-document.getElementById("name1").textContent=names[0];
-document.getElementById("name2").textContent=names[1];
-document.getElementById("title1").textContent=names[0];
-document.getElementById("title2").textContent=names[1];
-showScreen("game");
-render();
+ names=[
+  document.getElementById("team1").value.trim()||"Komanda 1",
+  document.getElementById("team2").value.trim()||"Komanda 2"
+ ];
+ scores=[0,0];
+ current=0;
+ selectedQuestions=shuffleQuestions();
+
+ document.getElementById("name1").textContent=names[0];
+ document.getElementById("name2").textContent=names[1];
+ document.getElementById("title1").textContent=names[0];
+ document.getElementById("title2").textContent=names[1];
+
+ showScreen("game");
+ render();
 }
 
 function render(){
-clearInterval(clock);
-active=false;locked=false;answered=false;first=null;time=20;
-let q=questions[current];
-document.getElementById("number").textContent="SUAL "+(current+1)+" / 15";
-document.getElementById("question").textContent=q.q;
-document.getElementById("timer").textContent="⏱️ 20";
-document.getElementById("timer").style.color="#ffe66d";
-document.getElementById("fill").style.width=((current+1)/15*100)+"%";
-document.getElementById("status").textContent="Sualı başlatmaq üçün gözləyin.";
-document.getElementById("teamStatus1").textContent="Hazırdır";
-document.getElementById("teamStatus2").textContent="Hazırdır";
-document.getElementById("startBtn").disabled=false;
-document.getElementById("feedback").classList.remove("show");
+ clearInterval(clock);
+ active=false;locked=false;answered=false;time=20;
 
-for(let p=0;p<2;p++){
-let box=document.getElementById("options"+(p+1));
-box.innerHTML="";
-q.a.forEach((option,i)=>{
-let b=document.createElement("button");
-b.className="option";
-b.textContent=String.fromCharCode(65+i)+". "+option;
-b.disabled=true;
-b.onclick=()=>choose(p,i);
-box.appendChild(b);
-});
-}
-updateScores();
+ let q=selectedQuestions[current];
+ document.getElementById("number").textContent="SUAL "+(current+1)+" / 15";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("timer").textContent="⏱️ 20";
+ document.getElementById("timer").style.color="#ffe66d";
+ document.getElementById("fill").style.width=((current+1)/15*100)+"%";
+ document.getElementById("status").textContent="Sualı başlatmaq üçün gözləyin.";
+ document.getElementById("teamStatus1").textContent="Hazırdır";
+ document.getElementById("teamStatus2").textContent="Hazırdır";
+ document.getElementById("startBtn").disabled=false;
+ document.getElementById("feedback").classList.remove("show");
+
+ for(let p=0;p<2;p++){
+  let box=document.getElementById("options"+(p+1));
+  box.innerHTML="";
+  q.a.forEach((option,i)=>{
+   let b=document.createElement("button");
+   b.className="option";
+   b.textContent=String.fromCharCode(65+i)+". "+option;
+   b.disabled=true;
+   b.onclick=()=>choose(p,i);
+   box.appendChild(b);
+  });
+ }
+ updateScores();
 }
 
 function startQuestion(){
-if(active||answered)return;
-active=true;time=20;
-document.getElementById("startBtn").disabled=true;
-document.getElementById("status").textContent="⚡ KİM İLK BASACAQ?";
-for(let p=0;p<2;p++){
-document.querySelectorAll("#options"+(p+1)+" .option").forEach(b=>b.disabled=false);
+ if(active||answered)return;
+ active=true;
+ time=20;
+ document.getElementById("startBtn").disabled=true;
+ document.getElementById("status").textContent="⚡ KİM İLK BASACAQ?";
+
+ for(let p=0;p<2;p++){
+  document.querySelectorAll("#options"+(p+1)+" .option").forEach(b=>b.disabled=false);
+ }
+ runTimer();
 }
-clock=setInterval(()=>{
-time--;
-document.getElementById("timer").textContent="⏱️ "+time;
-if(time<=5)document.getElementById("timer").style.color="#ff416c";
-if(time<=0){
-clearInterval(clock);active=false;
-document.getElementById("status").textContent="⏰ VAXT BİTDİ!";
-for(let p=0;p<2;p++)
-document.querySelectorAll("#options"+(p+1)+" .option").forEach(b=>b.disabled=true);
-}
-},1000);
+
+function runTimer(){
+ clearInterval(clock);
+ clock=setInterval(()=>{
+  time--;
+  document.getElementById("timer").textContent="⏱️ "+time;
+  if(time<=5)document.getElementById("timer").style.color="#ff416c";
+  if(time<=0){
+   clearInterval(clock);
+   active=false;
+   revealAnswer("⏰ VAXT BİTDİ!");
+  }
+ },1000);
 }
 
 function choose(p,i){
-if(!active||locked||answered)return;
-locked=true;active=false;first=p;
-clearInterval(clock);
+ if(!active||locked||answered)return;
+ locked=true;
+ active=false;
+ clearInterval(clock);
 
-for(let team=0;team<2;team++){
-document.querySelectorAll("#options"+(team+1)+" .option").forEach(b=>{
-b.disabled=true;
-});
-}
-document.getElementById("teamStatus"+(p+1)).textContent="🏆 CAVAB HÜQUQU SƏNİNDİR!";
-document.getElementById("teamStatus"+(2-p)).textContent="Cavab hüququ rəqib komandadadır.";
-document.getElementById("status").textContent=names[p]+" ilk basdı!";
-let buttons=document.querySelectorAll("#options"+(p+1)+" .option");
-buttons.forEach(b=>b.disabled=false);
-buttons[i].classList.add("selected");
-checkAnswer(p,i);
+ for(let team=0;team<2;team++){
+  document.querySelectorAll("#options"+(team+1)+" .option").forEach(b=>b.disabled=true);
+ }
+
+ document.getElementById("teamStatus"+(p+1)).textContent="🏆 İLK BASAN KOMANDA!";
+ document.getElementById("teamStatus"+(2-p)).textContent="Cavab hüququ rəqib komandadadır.";
+ document.getElementById("status").textContent=names[p]+" ilk basdı!";
+
+ let buttons=document.querySelectorAll("#options"+(p+1)+" .option");
+ buttons[i].classList.add("selected");
+ checkAnswer(p,i);
 }
 
 function checkAnswer(p,i){
-answered=true;
-let q=questions[current];
-let buttons=document.querySelectorAll("#options"+(p+1)+" .option");
-buttons.forEach((b,j)=>{
-b.disabled=true;
-if(j===q.c)b.classList.add("correct");
-if(j===i&&i!==q.c)b.classList.add("wrong");
-});
-if(i===q.c){
-scores[p]+=100;
-document.getElementById("feedbackTitle").textContent="🎉 DÜZGÜN CAVAB! +100 XAL";
-}else{
-document.getElementById("feedbackTitle").textContent="❌ YANLIŞ CAVAB!";
+ answered=true;
+ let q=selectedQuestions[current];
+ let buttons=document.querySelectorAll("#options"+(p+1)+" .option");
+
+ buttons.forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q.c)b.classList.add("correct");
+  if(j===i&&i!==q.c)b.classList.add("wrong");
+ });
+
+ if(i===q.c){
+  scores[p]+=100;
+  document.getElementById("feedbackTitle").textContent="🎉 DÜZGÜN CAVAB! +100 XAL";
+ }else{
+  document.getElementById("feedbackTitle").textContent="❌ YANLIŞ CAVAB!";
+ }
+
+ updateScores();
+ showFeedback();
 }
-updateScores();
-document.getElementById("feedbackText").textContent=
-"Düzgün cavab: "+String.fromCharCode(65+q.c)+". "+q.a[q.c]+"\n\n"+q.e;
-document.getElementById("feedback").classList.add("show");
-document.getElementById("status").textContent="Cavab tamamlandı!";
-document.getElementById("nextBtn").textContent=current===14?"NƏTİCƏLƏR 🏆":"NÖVBƏTİ SUAL ➜";
+
+function revealAnswer(message){
+ answered=true;
+ let q=selectedQuestions[current];
+
+ for(let p=0;p<2;p++){
+  document.querySelectorAll("#options"+(p+1)+" .option").forEach((b,j)=>{
+   b.disabled=true;
+   if(j===q.c)b.classList.add("correct");
+  });
+ }
+
+ document.getElementById("feedbackTitle").textContent=message;
+ showFeedback();
+}
+
+function showFeedback(){
+ let q=selectedQuestions[current];
+ document.getElementById("feedbackText").textContent=
+  "Düzgün cavab: "+String.fromCharCode(65+q.c)+". "+q.a[q.c]+"\n\n"+q.e;
+
+ document.getElementById("feedback").classList.add("show");
+ document.getElementById("status").textContent="Cavab tamamlandı!";
+ document.getElementById("nextBtn").textContent=
+  current===14?"NƏTİCƏLƏR 🏆":"NÖVBƏTİ SUAL ➜";
 }
 
 function updateScores(){
-document.getElementById("score1").textContent=scores[0];
-document.getElementById("score2").textContent=scores[1];
+ document.getElementById("score1").textContent=scores[0];
+ document.getElementById("score2").textContent=scores[1];
 }
 
 function pauseTimer(){
-if(!active)return;
-clearInterval(clock);active=false;
-document.getElementById("status").textContent="⏸️ DAYANDIRILDI";
-}
-function resumeTimer(){
-if(active||time<=0||locked||answered)return;
-active=true;
-clock=setInterval(()=>{
-time--;
-document.getElementById("timer").textContent="⏱️ "+time;
-if(time<=0){
-clearInterval(clock);active=false;
-document.getElementById("status").textContent="VAxT BİTDİ!";
-for(let p=0;p<2;p++)
-document.querySelectorAll("#options"+(p+1)+" .option").forEach(b=>b.disabled=true);
-}
-},1000);
-document.getElementById("status").textContent="▶️ DAVAM EDİR";
-}
-function stopTimer(){
-clearInterval(clock);active=false;
-document.getElementById("status").textContent="SUAL DAYANDIRILDI";
-for(let p=0;p<2;p++)
-document.querySelectorAll("#options"+(p+1)+" .option").forEach(b=>b.disabled=true);
-}
-function nextQuestion(){
-clearInterval(clock);
-if(current<14){current++;render();}
-else finish();
-}
-function finish(){
-showScreen("end");
-let winner=scores[0]>scores[1]?names[0]:scores[1]>scores[0]?names[1]:null;
-document.getElementById("winner").textContent=winner?"🏆 QALİB: "+winner:"🤝 HEÇ-HEÇƏ!";
-document.getElementById("final1").textContent=names[0]+": "+scores[0]+" xal";
-document.getElementById("final2").textContent=names[1]+": "+scores[1]+" xal";
+ if(!active)return;
+ clearInterval(clock);
+ active=false;
+ document.getElementById("status").textContent="⏸️ DAYANDIRILDI";
 }
 
+function resumeTimer(){
+ if(active||time<=0||locked||answered)return;
+ active=true;
+ runTimer();
+ document.getElementById("status").textContent="▶️ DAVAM EDİR";
+}
+
+function stopTimer(){
+ if(answered)return;
+ clearInterval(clock);
+ active=false;
+ revealAnswer("⏹️ SUAL DAYANDIRILDI!");
+}
+
+function nextQuestion(){
+ clearInterval(clock);
+ if(current<14){
+  current++;
+  render();
+ }else{
+  finish();
+ }
+}
+
+function finish(){
+ showScreen("end");
+ let winner=scores[0]>scores[1]?names[0]:scores[1]>scores[0]?names[1]:null;
+
+ document.getElementById("winner").textContent=
+  winner?"🏆 QALİB: "+winner:"🤝 HEÇ-HEÇƏ!";
+
+ document.getElementById("final1").textContent=names[0]+": "+scores[0]+" xal";
+ document.getElementById("final2").textContent=names[1]+": "+scores[1]+" xal";
+}
 </script>
-</body>
-</html>
