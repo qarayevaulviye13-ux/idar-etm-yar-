@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUILD A WELFARE STATE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b2b;color:white;font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:13px;font-weight:bold}
+.screen{display:none;min-height:100vh;padding:22px}
+.screen.active{display:block}
+h1,h2{text-align:center}
+#setup{max-width:650px;margin:auto;padding-top:35px}
+.field{background:#1d3048;padding:20px;border-radius:15px;margin:15px 0}
+input[type=text]{padding:12px;border-radius:8px;border:0;width:100%;margin:8px 0}
+input[type=color]{width:100%;height:45px;border:0;background:none}
+.start{background:#e5b94f;color:#172033;width:100%;font-size:18px}
+.top{display:flex;gap:12px;flex-wrap:wrap}
+.score{padding:15px;border-radius:12px;flex:1;text-align:center;font-weight:bold}
+#game{max-width:1100px;margin:auto}
+#map{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:22px 0}
+.land{min-height:85px;background:#31445c;color:white;border:2px solid #60748c}
+.land small{display:block;margin-top:8px}
+#questionBox{background:#1d3048;padding:22px;border-radius:18px}
+#question{font-size:21px;line-height:1.5;text-align:center}
+#timer{text-align:center;font-size:32px;color:#f4ca61;margin:15px}
+.buzzers,.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.buzz{color:white;padding:18px}
+.answer{background:#e5eaf1;color:#182437;text-align:left;min-height:65px}
+.answer:disabled,.buzz:disabled{opacity:.55;cursor:not-allowed}
+#message{text-align:center;font-size:18px;line-height:1.5;margin:15px}
+#next{background:#e5b94f;color:#172033;width:100%;margin-top:12px}
+#end{max-width:700px;margin:auto;text-align:center;padding-top:70px}
+#finalScores{font-size:22px;line-height:2;margin:25px}
+@media(max-width:600px){
+ #map{grid-template-columns:repeat(3,1fr)}
+ .answers,.buzzers{grid-template-columns:1fr}
+ #question{font-size:18px}
+ .screen{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<section id="setup" class="screen active">
+<h1>🏝️ BUILD A WELFARE STATE</h1>
+<p style="text-align:center">STRATEGY • KNOWLEDGE • TERRITORY</p>
+
+<div class="field">
+<h2>🔴 Birinci komanda</h2>
+<input id="name1" type="text" value="ALFA" maxlength="18">
+<label>Komanda rəngi</label>
+<input id="color1" type="color" value="#e34d4d">
+</div>
+
+<div class="field">
+<h2>🔵 İkinci komanda</h2>
+<input id="name2" type="text" value="OMEGA" maxlength="18">
+<label>Komanda rəngi</label>
+<input id="color2" type="color" value="#3989e8">
+</div>
+
+<button class="start" onclick="startGame()">OYUNA BAŞLA ▶️</button>
+<p style="text-align:center">15 sual • 25 saniyə • 15 ərazi</p>
+</section>
+
+<section id="game" class="screen">
+<h1>🏝️ WELFARE ISLAND</h1>
+
+<div class="top">
+<div class="score" id="score1"></div>
+<div class="score" id="score2"></div>
+</div>
+
+<h3 id="progress" style="text-align:center"></h3>
+<div id="map"></div>
+
+<div id="questionBox">
+<div id="timer">25</div>
+<div id="question"></div>
+
+<div class="buzzers">
+<button class="buzz" id="buzz0" onclick="buzz(0)">🔴 BUZZ</button>
+<button class="buzz" id="buzz1" onclick="buzz(1)">🔵 BUZZ</button>
+</div>
+
+<div id="message">Cavab vermək üçün komanda BUZZ düyməsini bassın.</div>
+<div class="answers" id="answers"></div>
+
+<button id="next" style="display:none" onclick="nextQuestion()">NÖVBƏTİ SUAL →</button>
+</div>
+</section>
+
+<section id="end" class="screen">
+<h1>🏆 OYUN BİTDİ!</h1>
+<h2 id="winner"></h2>
+<div id="finalScores"></div>
+<button class="start" onclick="startGame()">YENİ OYUN ↻</button>
+</section>
+
+<script>
+
+// 60 SUALLIQ BAZA
+
+const bank = [
+["Fayolun idarəetmə nəzəriyyəsində əsas funksiyalardan biri hansıdır?",["İşçilərin fərdi ehtiyaclarının ödənilməsi","Təşkilati fəaliyyətin əlaqələndirilməsi","Qeyri-formal qrupların yaradılması","Emosional münasibətlərin tənzimlənməsi"],1],
+["Veberin bürokratik idarəetmə modelinin əsas xüsusiyyəti hansıdır?",["Şəxsi münasibətlərin qərarlara təsiri","Səlahiyyətlərin formal iyerarxiya üzrə bölüşdürülməsi","Qərarların yalnız kollektiv qəbul edilməsi","Rəhbərliyin qeyri-formal xarakter daşıması"],1],
+["Maslounun ehtiyaclar iyerarxiyasında hansı ehtiyac özünüreallaşdırmadan əvvəl gəlir?",["Fizioloji ehtiyaclar","Təhlükəsizlik ehtiyacı","Hörmət və tanınma ehtiyacı","Özünüreallaşdırma ehtiyacı"],2],
+["Herzberqin ikifaktorlu nəzəriyyəsinə əsasən maaş hansı qrupa daxildir?",["Motivator amillər","Gigiyenik amillər","Özünüreallaşdırma amilləri","Sosial inkişaf amilləri"],1],
+["Makklellandın motivasiya nəzəriyyəsində əsas ehtiyaclar hansılardır?",["Təhlükəsizlik, sevgi, hörmət","Nailiyyət, hakimiyyət, mənsubiyyət","Maaş, status, istirahət","Azadlıq, sabitlik, nəzarət"],1],
+["Makkqreqorun X nəzəriyyəsinə görə işçilər necə xarakterizə olunur?",["Məsuliyyət götürməyə həmişə hazırdırlar","İşdən yayınmağa meyilli olduqları fərz edilir","Özünüidarəetməyə üstünlük verirlər","Yalnız yaradıcılıqla motivasiya olunurlar"],1],
+["Makkqreqorun Y nəzəriyyəsinin əsas müddəası hansıdır?",["İşçilər daim nəzarət altında saxlanılmalıdır","İş təbii fəaliyyət kimi qəbul edilə bilər","İşçilər məsuliyyətdən qaçırlar","Motivasiya yalnız maddi mükafatdan asılıdır"],1],
+["Situativ liderlik yanaşmasına əsasən rəhbərliyin üslubu nədən asılıdır?",["Rəhbərin şəxsi xarakterindən","İşçilərin hazırlıq və inkişaf səviyyəsindən","Təşkilatın yalnız maliyyə vəziyyətindən","İşçilərin yaşından"],1],
+["Transformasional liderliyin əsas fərqləndirici xüsusiyyəti hansıdır?",["Mövcud qaydaları dəyişmədən qorumaq","İşçiləri ortaq vizyon ətrafında ruhlandırmaq","Yalnız mükafat və cəza tətbiq etmək","Qərarları tamamilə işçilərə ötürmək"],1],
+["Transaksional liderlik daha çox hansı mexanizmə əsaslanır?",["İlham və fərdi inkişaf","Mükafat və cəza mübadiləsi","Təşkilati mədəniyyətin dəyişdirilməsi","İşçilərin tam müstəqilliyi"],1],
+
+["Fayolun idarəetmə prinsiplərində vahid rəhbərlik nəyi ifadə edir?",["Hər işçinin bir neçə rəhbərə tabe olmasını","İşçinin yalnız bir birbaşa rəhbərdən göstəriş almasını","Bütün qərarların direktor tərəfindən verilməsini","Təşkilatda iyerarxiyanın olmamasını"],1],
+["Elmi idarəetmə məktəbinin əsas nümayəndəsi kimdir?",["Elton Mayo","Frederik Teylor","Maks Veber","Abraham Maslou"],1],
+["Hotorne tədqiqatları idarəetmədə hansı amilin əhəmiyyətini ön plana çıxardı?",["Yalnız fiziki iş şəraitinin","Sosial və psixoloji amillərin","Mərkəzləşdirilmiş nəzarətin","Texniki avadanlıqların"],1],
+["İdarəetmədə mərkəzləşmə nə deməkdir?",["Səlahiyyətlərin aşağı səviyyələrə ötürülməsi","Qərarvermə səlahiyyətinin əsasən yuxarı rəhbərlikdə cəmlənməsi","Bütün işçilərin bərabər qərar verməsi","Qeyri-formal münasibətlərin üstünlüyü"],1],
+["Desentralizasiya hansı üstünlüyü yarada bilər?",["Bütün qərarların bir mərkəzdə toplanmasını","Aşağı səviyyələrdə operativ qərarverməni","Rəhbərliyin tam ləğvini","Nəzarətin mümkünsüzlüyünü"],1],
+["Matris təşkilati strukturunun əsas xüsusiyyəti hansıdır?",["Yalnız bir şaquli tabelik xəttinin olması","Funksional və layihə rəhbərliyinin birləşməsi","İyerarxiyanın tamamilə aradan qalxması","Bütün işçilərin eyni vəzifəni daşıması"],1],
+["Təşkilati mədəniyyət nəyi əks etdirir?",["Təşkilatın yalnız hüquqi statusunu","Ortaq dəyərləri, normaları və davranış qaydalarını","İşçilərin şəxsi maraqlarını","Müəssisənin maliyyə hesabatlarını"],1],
+["Qeyri-formal qrupların təşkilatda yaranmasının əsas səbəbi nədir?",["Yalnız rəhbərin əmri","İşçilərin sosial əlaqə və mənsubiyyət ehtiyacları","Hüquqi tələblər","Məcburi vəzifə bölgüsü"],1],
+["İdarəetmədə nəzarətin son mərhələsi əsasən nəyi əhatə edir?",["Məqsədlərin ləğvini","Kənarlaşmaların təhlilini və düzəldici tədbirləri","İşçilərin yenidən işə qəbulunu","Təşkilati strukturun avtomatik dəyişməsini"],1],
+["Strateji idarəetmədə SWOT təhlili hansı elementləri əhatə edir?",["Sistem, işçi, əməliyyat, texnologiya","Güclü və zəif tərəflər, imkanlar və təhdidlər","Məqsəd, büdcə, vaxt və nəzarət","Motivasiya, ünsiyyət, liderlik və konflikt"],1],
+
+["Vrumun gözlənti nəzəriyyəsində motivasiya hansı üç əlaqə ilə izah olunur?",["Ehtiyac, maraq, davranış","Gözlənti, instrumental əlaqə, valentlik","Maaş, status, təhlükəsizlik","Məqsəd, nəzarət, nəticə"],1],
+["Adamsın ədalət nəzəriyyəsi əsasən nəyə diqqət yetirir?",["İşçinin yalnız fərdi ehtiyaclarına","İşçinin öz töhfə və mükafat nisbətini başqaları ilə müqayisə etməsinə","Rəhbərin şəxsi nüfuzuna","Təşkilatın texniki imkanlarına"],1],
+["Lokkun məqsədqoyma nəzəriyyəsinə görə hansı məqsəd daha motivasiyaedicidir?",["Qeyri-müəyyən və asan məqsəd","Konkret, çətin, lakin əldə edilə bilən məqsəd","Yalnız rəhbərin bildiyi məqsəd","Ölçülməsi mümkün olmayan məqsəd"],1],
+["Skinnerin gücləndirmə nəzəriyyəsində müsbət gücləndirmə nədir?",["Arzuolunmaz davranışa görə cəza vermək","Arzuolunan davranışdan sonra müsbət nəticə təqdim etmək","Bütün davranışları nəzarətsiz buraxmaq","Mükafatı əvvəlcədən ləğv etmək"],1],
+["Daxili motivasiyanın əsas mənbəyi hansıdır?",["Yalnız maddi mükafat","Fəaliyyətin özündən alınan maraq və məmnunluq","Cəza qorxusu","Rəhbərin təzyiqi"],1],
+["Herzberq nəzəriyyəsinə görə gigiyenik amillər yaxşılaşdırıldıqda hansı nəticə gözlənilir?",["Avtomatik olaraq yüksək daxili motivasiya","Narazılığın azalması","Bütün işçilərin liderə çevrilməsi","Özünüreallaşdırmanın təmin olunması"],1],
+["Vrumun nəzəriyyəsində valentlik nəyi ifadə edir?",["İşçinin nəticəyə çatmaq ehtimalını","Mükafatın işçi üçün dəyərini","Səyin məhsuldarlığa təsirini","Rəhbərin mükafat vermək hüququnu"],1],
+["Məqsəd və nəticə arasında geribildirim niyə vacibdir?",["İşçini daimi nəzarətdə saxlamaq üçün","İrəliləyişi qiymətləndirmək və davranışı tənzimləmək üçün","Məqsədləri dəyişməz saxlamaq üçün","Məsuliyyəti rəhbərdən götürmək üçün"],1],
+["Peşəkar tükənmişlik anlayışı ən çox hansı vəziyyətlə əlaqəlidir?",["Müvəqqəti yorğunluqla","Uzunmüddətli iş stressi nəticəsində emosional tükənmə ilə","Yalnız fiziki xəstəliklə","İşə yeni başlamaqla"],1],
+["İşçilərin səlahiyyətləndirilməsi (empowerment) nəyi nəzərdə tutur?",["Qərarvermə imkanlarının məhdudlaşdırılmasını","İşçilərə müstəqillik və məsuliyyət verilməsini","Bütün tapşırıqların rəhbərdə qalmasını","İşçilərin nəzarətdən tam çıxarılmasını"],1],
+
+["Qərar qəbuletmədə rasional modelin əsas xüsusiyyəti hansıdır?",["İntuisiyaya tam əsaslanması","Alternativlərin sistemli qiymətləndirilməsi","İlk variantın dərhal seçilməsi","Məlumatın nəzərə alınmaması"],1],
+["Herbert Saymonun məhdud rasionallıq yanaşması nəyi vurğulayır?",["İnsanların həmişə optimal qərar verməsini","Məlumat və idrak məhdudiyyətlərinin qərarlara təsirini","Qərarların yalnız təsadüfi qəbul edilməsini","Alternativlərin həmişə sonsuz olmasını"],1],
+["Qeyri-müəyyənlik şəraitində qərarvermənin əsas çətinliyi nədir?",["Bütün nəticələrin əvvəlcədən məlum olması","Alternativlərin nəticələri və ehtimalları barədə məlumatın natamamlığı","Qərarverməyə ehtiyacın olmaması","Bütün risklərin aradan qalxması"],1],
+["Risk və qeyri-müəyyənlik arasındakı əsas fərq nədir?",["Riskdə nəticələr həmişə müsbətdir","Riskdə ehtimalları müəyyən etmək mümkündür, qeyri-müəyyənlikdə isə çətindir","Qeyri-müəyyənlik yalnız maliyyə sahəsinə aiddir","Aralarında heç bir fərq yoxdur"],1],
+["Benchmarking nədir?",["Təşkilatın bütün fəaliyyətini dayandırmaq","Fəaliyyət göstəricilərini nümunəvi təcrübələrlə müqayisə etmək","İşçiləri bir-biri ilə cəzalandırmaq","Məqsədləri gizlətmək"],1],
+["KPI göstəriciləri hansı məqsədlə istifadə olunur?",["İşçilərin şəxsi həyatını qiymətləndirmək","Əsas fəaliyyət nəticələrini ölçmək","Təşkilatın tarixini araşdırmaq","Yalnız əmək haqqını müəyyən etmək"],1],
+["Pareto prinsipinin idarəetmədə tətbiqi nəyi ifadə edir?",["Bütün amillərin eyni təsirə malik olmasını","Nəticələrin böyük hissəsinin səbəblərin kiçik hissəsindən yarana bilməsini","Bütün problemlərin eyni vaxtda həllini","Vaxtın bərabər bölüşdürülməsini"],1],
+["Eisenhower matrisində işlər hansı meyarlara əsasən qruplaşdırılır?",["Çətinlik və xərc","Təcillik və əhəmiyyət","Maaş və status","Rəhbərlik və tabelik"],1],
+["Böhran idarəetməsinin əsas məqsədi hansıdır?",["Böhranı gizlətmək","Təsirləri azaltmaq və təşkilatın fəaliyyət davamlılığını qorumaq","Bütün məsuliyyəti işçilərə ötürmək","Planlaşdırmanı ləğv etmək"],1],
+["Dəyişikliklərin idarə olunmasında müqavimətin əsas səbəblərindən biri hansıdır?",["İşçilərin bütün dəyişiklikləri bilməsi","Naməlumluq və mövcud vəziyyəti itirmək qorxusu","Ünsiyyətin güclənməsi","Məlumatın artması"],1],
+
+["Tomas-Kilmann konflikt modelində hansı üslub yüksək əməkdaşlıq və yüksək qətiyyətlə xarakterizə olunur?",["Qaçınma","Rəqabət","Əməkdaşlıq","Uyğunlaşma"],2],
+["Konfliktin kompromis yolu ilə həllində hansı xüsusiyyət əsasdır?",["Bir tərəfin tam üstünlüyü","Hər iki tərəfin müəyyən güzəştə getməsi","Problemin təxirə salınması","Münasibətlərin tam kəsilməsi"],1],
+["Aktiv dinləmənin əsas elementi hansıdır?",["Qarşı tərəfin sözünü tez-tez kəsmək","Dinlənilən fikri dəqiqləşdirmək və geri əks etdirmək","Öz fikrini üstün tutmaq","Söhbət zamanı diqqəti yayındırmaq"],1],
+["Emosional intellektin əsas komponentlərindən biri hansıdır?",["Maliyyə savadlılığı","Özünüdərk","Texniki nəzarət","Formal iyerarxiya"],1],
+["Psixoloji təhlükəsizlik anlayışı komandada nəyi ifadə edir?",["Səhvlərə görə heç bir məsuliyyətin olmamasını","Fikirləri və narahatlıqları cəza qorxusu olmadan ifadə etmək imkanını","Bütün qərarların rəhbər tərəfindən verilməsini","Konfliktlərin qadağan olunmasını"],1],
+["Qrup düşüncəsi (groupthink) hansı təhlükəni yaradır?",["Alternativlərin daha geniş araşdırılmasını","Kollektiv razılıq naminə tənqidi düşüncənin zəifləməsini","Fərqli fikirlərin artmasını","Qərarların daha obyektiv olmasını"],1],
+["Tuckmanın komanda inkişafı modelində norming mərhələsi nə ilə xarakterizə olunur?",["Qrupun ilk dəfə formalaşması","Qaydaların və qarşılıqlı münasibətlərin sabitləşməsi","Münaqişələrin ən yüksək həddə çatması","Komandanın fəaliyyətinin tamamlanması"],1],
+["Tuckmanın modelində storming mərhələsində nə baş verir?",["Komanda dərhal yüksək məhsuldarlığa çatır","Rol, fikir və münasibətlər ətrafında münaqişələr yaranır","Komanda artıq dağılır","Bütün qaydalar tam qəbul edilir"],1],
+["Liderin emosional özünütənzimləməsi nə üçün vacibdir?",["Hissləri tamamilə yox etmək üçün","Gərgin vəziyyətdə davranış və qərarları idarə etmək üçün","İşçilərin emosiyalarını qadağan etmək üçün","Münaqişədən qaçmaq üçün"],1],
+["Sosial iş müəssisəsində etik qərarvermənin əsas meyarı hansıdır?",["Rəhbərin şəxsi rahatlığı","İnsan hüquqları, ləyaqət və peşə etikası","Yalnız maliyyə qənaəti","İctimai rəydən asılılıq"],1],
+
+["Sosial xidmət müəssisəsində keys-menecmentin əsas məqsədi nədir?",["Bütün xidmətləri bir mütəxəssisin göstərməsi","Benefisiarın ehtiyaclarına uyğun xidmətlərin əlaqələndirilməsi","Yalnız sənədlərin arxivləşdirilməsi","Xidmətlərin sayının azaldılması"],1],
+["Sosial işdə mikro səviyyəli müdaxilə əsasən kimə yönəlir?",["Dövlət siyasətinə","Fərd və ailəyə","Bütün cəmiyyətə","Beynəlxalq təşkilatlara"],1],
+["Mezzo səviyyəli sosial iş müdaxiləsi əsasən hansı qrupu əhatə edir?",["Fərdi konsultasiyanı","Qrup və icma təşkilatlarını","Milli qanunvericiliyi","Beynəlxalq münasibətləri"],1],
+["Makro səviyyəli sosial işin əsas istiqaməti hansıdır?",["Fərdi psixoloji konsultasiya","Sosial siyasət və institusional dəyişikliklər","Ailə daxilində ünsiyyət","Fərdi davranışın müşahidəsi"],1],
+["Sosial xidmət müəssisəsində multidissiplinar komanda nə deməkdir?",["Eyni ixtisaslı şəxslərin birgə işi","Müxtəlif peşə mütəxəssislərinin ortaq məqsəd üçün əməkdaşlığı","Yalnız rəhbər heyətin fəaliyyəti","Xidmət alanların idarəetməsi"],1],
+["Sosial işdə benefisiar mərkəzli yanaşma nəyi əsas götürür?",["Müəssisənin rahatlığını","Xidmət alan şəxsin ehtiyaclarını, hüquqlarını və seçimlərini","Yalnız mütəxəssisin fikrini","Maliyyə göstəricilərini"],1],
+["Sosial xidmətlərdə məxfilik prinsipinin əsas məqsədi nədir?",["Məlumatı bütün əməkdaşlardan gizlətmək","Xidmət alan şəxsin şəxsi məlumatlarını qorumaq","Xidmət prosesini dayandırmaq","Məlumatı ictimaiyyətə açıqlamaq"],1],
+["Sosial müəssisədə resursların səmərəli idarə olunması nəyi tələb edir?",["Resursların yalnız bir sahəyə ayrılmasını","Ehtiyaclara uyğun planlaşdırma, bölgü və monitorinqi","Bütün xərclərin ləğvini","Mütəxəssislərin qərarvermədən kənarlaşdırılmasını"],1],
+["Sosial proqramın qiymətləndirilməsində nəticə indikatoru nəyi ölçür?",["İcraçının şəxsi fikrini","Proqramın benefisiarlar və məqsədlər üzrə yaratdığı dəyişikliyi","Yalnız tədbirlərin sayını","Müəssisənin binasının vəziyyətini"],1],
+["Sosial xidmət müəssisəsində hesabatlılıq nəyi ifadə edir?",["Qərarların izahsız qəbulunu","Fəaliyyət və nəticələrə görə məsuliyyət daşımağı və məlumat verməyi","Məlumatların gizlədilməsini","Səlahiyyətlərin qeyri-rəsmi bölüşdürülməsini"],1]
+];
+
+// OYUN MEXANİKASI
+
+let teams=[];
+let questions=[];
+let current=0;
+let territory=[];
+let usedTeams=[];
+let activeTeam=-1;
+let remaining=25;
+let timer=null;
+let answered=false;
+let options=[];
+let correct=-1;
+
+function shuffle(arr){
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+function startGame(){
+ clearInterval(timer);
+
+ let n1=document.getElementById("name1").value.trim()||"ALFA";
+ let n2=document.getElementById("name2").value.trim()||"OMEGA";
+
+ if(n1.toLowerCase()===n2.toLowerCase()){
+  alert("Komandaların adları fərqli olmalıdır!");
+  return;
+ }
+
+ teams=[
+  {name:n1,color:document.getElementById("color1").value,score:0},
+  {name:n2,color:document.getElementById("color2").value,score:0}
+ ];
+
+ questions=shuffle(bank).slice(0,15);
+ current=0;
+ territory=Array(15).fill(-1);
+
+ document.getElementById("setup").classList.remove("active");
+ document.getElementById("end").classList.remove("active");
+ document.getElementById("game").classList.add("active");
+
+ makeMap();
+ updateScores();
+ showQuestion();
+}
+
+function makeMap(){
+ const map=document.getElementById("map");
+ map.innerHTML="";
+
+ for(let i=0;i<15;i++){
+  const land=document.createElement("button");
+  land.className="land";
+  land.id="land"+i;
+  land.innerHTML="🏝️<small>Ərazi "+(i+1)+"</small>";
+  map.appendChild(land);
+ }
+}
+
+function updateScores(){
+ teams.forEach((t,i)=>{
+  const el=document.getElementById("score"+i);
+  el.style.background=t.color;
+  el.style.color="white";
+  el.innerHTML=t.name+"<br>🏝️ "+t.score+" ərazi";
+ });
+}
+
+function showQuestion(){
+ clearInterval(timer);
+
+ if(current>=15){
+  finishGame();
+  return;
+ }
+
+ activeTeam=-1;
+ answered=false;
+ usedTeams=[];
+ remaining=25;
+
+ document.getElementById("progress").textContent=
+ "SUAL "+(current+1)+" / 15";
+
+ document.getElementById("question").textContent=
+ questions[current][0];
+
+ document.getElementById("timer").textContent=remaining;
+ document.getElementById("message").textContent=
+ "Cavab vermək üçün komanda BUZZ düyməsini bassın.";
+
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("next").style.display="none";
+
+ for(let i=0;i<2;i++){
+  const b=document.getElementById("buzz"+i);
+  b.disabled=false;
+  b.style.background=teams[i].color;
+  b.textContent="BUZZ — "+teams[i].name;
+ }
+
+ timer=setInterval(()=>{
+  remaining--;
+  document.getElementById("timer").textContent=remaining;
+
+  if(remaining<=0){
+   clearInterval(timer);
+   answered=true;
+   revealCorrect();
+   document.getElementById("message").textContent=
+   "⏰ Vaxt bitdi! Bu sual üçün ərazi qazanan olmadı.";
+   finishTurn();
+  }
+ },1000);
+}
+
+function buzz(team){
+ if(answered||usedTeams.includes(team))return;
+
+ activeTeam=team;
+ usedTeams.push(team);
+
+ document.getElementById("buzz"+team).disabled=true;
+
+ document.getElementById("message").textContent=
+ teams[team].name+" cavab verir!";
+
+ createAnswers();
+}
+
+function createAnswers(){
+ const q=questions[current];
+ const shuffled=q[1].map((text,index)=>({text,index}));
+ options=shuffle(shuffled);
+ correct=options.findIndex(x=>x.index===q[2]);
+
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+
+ options.forEach((opt,i)=>{
+  const b=document.createElement("button");
+  b.className="answer";
+  b.textContent=String.fromCharCode(65+i)+") "+opt.text;
+  b.onclick=()=>chooseAnswer(i);
+  box.appendChild(b);
+ });
+}
+
+function chooseAnswer(index){
+ if(answered||activeTeam===-1)return;
+
+ const buttons=document.querySelectorAll(".answer");
+ const right=index===correct;
+ const team=activeTeam;
+
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===correct)b.style.background="#70d69b";
+  else if(i===index)b.style.background="#ed8585";
+ });
+
+ if(right){
+  answered=true;
+  territory[current]=team;
+  teams[team].score++;
+
+  const land=document.getElementById("land"+current);
+  land.style.background=teams[team].color;
+  land.style.borderColor="white";
+  land.innerHTML="🏆<small>"+teams[team].name+"</small>";
+
+  updateScores();
+
+  document.getElementById("message").textContent=
+  "🎉 DÜZGÜN CAVAB! "+teams[team].name+
+  " ərazini ələ keçirdi!";
+
+  finishTurn();
+ }else{
+  activeTeam=-1;
+
+  if(usedTeams.length===2){
+   answered=true;
+   document.getElementById("message").textContent=
+   "❌ Hər iki komanda səhv cavab verdi. Ərazi boş qaldı.";
+   finishTurn();
+  }else{
+   const other=team===0?1:0;
+   document.getElementById("message").textContent=
+   "❌ Səhv cavab! İndi "+teams[other].name+
+   " komandası BUZZ basa bilər.";
+   document.getElementById("answers").innerHTML="";
+  }
+ }
+}
+
+function revealCorrect(){
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ const q=questions[current];
+ const correctText=q[1][q[2]];
+
+ const info=document.createElement("div");
+ info.style.gridColumn="1 / -1";
+ info.style.textAlign="center";
+ info.style.padding="15px";
+ info.style.background="#24543d";
+ info.style.borderRadius="10px";
+ info.textContent="Düzgün cavab: "+correctText;
+ box.appendChild(info);
+}
+
+function finishTurn(){
+ clearInterval(timer);
+ document.getElementById("buzz0").disabled=true;
+ document.getElementById("buzz1").disabled=true;
+ document.getElementById("next").style.display="block";
+ revealCorrect();
+}
+
+function nextQuestion(){
+ current++;
+ showQuestion();
+}
+
+function finishGame(){
+ clearInterval(timer);
+
+ document.getElementById("game").classList.remove("active");
+ document.getElementById("end").classList.add("active");
+
+ let winner="";
+
+ if(teams[0].score>teams[1].score)
+  winner="🏆 QALİB: "+teams[0].name;
+ else if(teams[1].score>teams[0].score)
+  winner="🏆 QALİB: "+teams[1].name;
+ else
+  winner="🤝 HEÇ-HEÇƏ!";
+
+ document.getElementById("winner").textContent=winner;
+
+ document.getElementById("finalScores").innerHTML=
+ teams.map(t=>t.name+": "+t.score+" ərazi").join("<br>");
+}
+
+</script>
+</body>
+</html>
